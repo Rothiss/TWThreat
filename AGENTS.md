@@ -28,7 +28,7 @@ restructure the UI (e.g. XML → Lua), keep these names as aliases or update pfU
 
 ## Fork sync (clobber risk)
 
-`.github/workflows/rothiss-sync.yml` auto-merges upstream **`MarcelineVQ/TWThreat`**
+`.github/workflows/rothiss-sync.yml` rebases this fork onto upstream **`MarcelineVQ/TWThreat`**
 branch `master` into this fork's `master` (hourly + manual `workflow_dispatch`). Local
 edits to files that also exist upstream can be overwritten on the next sync.
 
@@ -43,3 +43,12 @@ edits to files that also exist upstream can be overwritten on the next sync.
 - Fonts: the settings dropdown lists 14 names in `TWT.fonts` (`TWThreat.lua`),
   resolved as `Interface\addons\TWThreat\fonts\<name>.ttf`. `RobotoMono.ttf` is the
   15th file in `fonts/` and is used only by the hardcoded `Mono` font in `TWThreat.xml`.
+
+## Git policy
+
+Personal-use fork — no upstream pull requests. Never run `git commit`, `git push`,
+`git pull`, `git merge`, or `git rebase`; only read-only commands (`git diff`,
+`git status`, `git log`, `git show`). Upstream sync is handled by the CI
+`rothiss-sync.yml` (rebase + Discord alert on conflict); leave committing/pushing
+to the maintainer.
+
